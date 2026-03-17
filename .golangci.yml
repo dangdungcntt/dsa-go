@@ -1,0 +1,56 @@
+version: "2"
+run:
+  concurrency: 4
+  issues-exit-code: 1
+linters:
+  enable:
+    - asasalint
+    - asciicheck
+    - bodyclose
+    - decorder
+    - durationcheck
+    - errcheck
+    - errchkjson
+    - funcorder
+    - errname
+    - errorlint
+    - gochecknoinits
+    - gocritic
+    - godot
+    - govet
+    - iface
+    - ineffassign
+    - loggercheck
+    - mirror
+    - modernize
+    - musttag
+    - prealloc
+    - reassign
+    - revive
+    - staticcheck
+    - unconvert
+    - usestdlibvars
+    - whitespace
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+    - goimports
+    - swaggo
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
